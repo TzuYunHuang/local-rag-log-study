@@ -1,0 +1,18 @@
+===== verilator --lint-only -Wall =====
+%Warning-UNUSEDSIGNAL: clk_gate_ctl.v:1:53: Signal is not used: 'dbg_in'
+                                          : ... note: In instance 'clk_gate_ctl'
+    1 | module clk_gate_ctl(input en, input force_on, input dbg_in, output gclk_en);
+      |                                                     ^~~~~~
+                       ... For warning description see https://verilator.org/warn/UNUSEDSIGNAL?v=0.000
+                       ... Use "/* verilator lint_off UNUSEDSIGNAL */" and lint_on around source to disable this message.
+%Warning-UNOPTFLAT: clk_gate_ctl.v:2:16: Signal unoptimizable: Circular combinational logic: 'clk_gate_ctl.pre'
+    2 |   wire stable, pre;
+      |                ^~~
+                    ... For warning description see https://verilator.org/warn/UNOPTFLAT?v=0.000
+                    ... Use "/* verilator lint_off UNOPTFLAT */" and lint_on around source to disable this message.
+                    clk_gate_ctl.v:2:16:      Example path: clk_gate_ctl.pre
+                    clk_gate_ctl.v:4:17:      Example path: ASSIGNW
+                    clk_gate_ctl.v:2:8:      Example path: clk_gate_ctl.stable
+                    clk_gate_ctl.v:3:14:      Example path: ASSIGNW
+                    clk_gate_ctl.v:2:16:      Example path: clk_gate_ctl.pre
+%Error: Exiting due to 2 warning(s)

@@ -1,0 +1,14 @@
+===== verilator --lint-only -Wall =====
+%Error-MODMISSING: kb_undef_b.v:2:3: Cannot find file containing module: 'sync_cell'
+    2 |   sync_cell u0 (.d(p), .q(r));
+      |   ^~~~~~~~~
+                   ... For error description see https://verilator.org/warn/MODMISSING?v=0.000
+                   ... This may be because there's no search path specified with -I<dir>.
+                   ... Looked in:
+                        sync_cell
+                        sync_cell.v
+                        sync_cell.sv
+                        obj_dir/sync_cell
+                        obj_dir/sync_cell.v
+                        obj_dir/sync_cell.sv
+%Error: Exiting due to 1 error(s)

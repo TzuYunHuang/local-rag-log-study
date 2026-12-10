@@ -1,0 +1,14 @@
+===== verilator --lint-only -Wall =====
+%Warning-UNUSEDSIGNAL: kb_state_next.v:1:75: Signal is not used: 'dbg_in'
+                                           : ... note: In instance 'kb_state_next'
+    1 | module kb_state_next(input [1:0] st, input go, output reg [1:0] nx, input dbg_in);
+      |                                                                           ^~~~~~
+                       ... For warning description see https://verilator.org/warn/UNUSEDSIGNAL?v=0.000
+                       ... Use "/* verilator lint_off UNUSEDSIGNAL */" and lint_on around source to disable this message.
+%Warning-LATCH: kb_state_next.v:2:3: Latch inferred for signal 'nx' (not all control paths of combinational always assign a value)
+                                   : ... Suggest use of always_latch for intentional latches
+    2 |   always @(*) begin
+      |   ^~~~~~
+                ... For warning description see https://verilator.org/warn/LATCH?v=0.000
+                ... Use "/* verilator lint_off LATCH */" and lint_on around source to disable this message.
+%Error: Exiting due to 2 warning(s)

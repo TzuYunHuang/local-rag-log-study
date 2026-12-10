@@ -1,0 +1,14 @@
+===== verilator --lint-only -Wall =====
+%Error-MODMISSING: dma_ctrl.v:2:3: Cannot find file containing module: 'crc_unit'
+    2 |   crc_unit u_crc (.d(data), .c(chk));
+      |   ^~~~~~~~
+                   ... For error description see https://verilator.org/warn/MODMISSING?v=0.000
+                   ... This may be because there's no search path specified with -I<dir>.
+                   ... Looked in:
+                        crc_unit
+                        crc_unit.v
+                        crc_unit.sv
+                        obj_dir/crc_unit
+                        obj_dir/crc_unit.v
+                        obj_dir/crc_unit.sv
+%Error: Exiting due to 1 error(s)

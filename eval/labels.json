@@ -1,0 +1,48 @@
+{
+  "root_causes": [
+    "latch_inferred",
+    "width_mismatch",
+    "port_mismatch",
+    "comb_loop",
+    "undefined_module",
+    "blocking_in_seq",
+    "unused_signal"
+  ],
+  "fix_options": {
+    "latch_inferred": {
+      "add_else_branch": "add an else / default branch to every if and case",
+      "default_at_top": "assign a default value to the signal at the top of the block, before the if / case",
+      "convert_to_sequential": "turn the block into a clocked process"
+    },
+    "width_mismatch": {
+      "truncate_with_slice": "keep only the needed low bits with an explicit bit-slice",
+      "widen_destination": "widen the destination signal to the full result width",
+      "add_lint_waiver": "add a lint waiver for the warning"
+    },
+    "port_mismatch": {
+      "tie_off_to_constant": "tie the missing port to a constant",
+      "connect_all_ports_by_name": "connect every port by name, including unused ones, with an explicit comment",
+      "remove_port_from_submodule": "delete the port from the submodule"
+    },
+    "comb_loop": {
+      "break_with_register": "break the feedback path with a register",
+      "add_delay_buffer": "insert a delay buffer in the loop",
+      "ignore_in_synthesis": "mark the loop as a false path and ignore it"
+    },
+    "undefined_module": {
+      "add_file_to_filelist": "add the missing source file to the file list",
+      "stub_the_module": "write an empty stub module",
+      "remove_instance": "remove the instance"
+    },
+    "blocking_in_seq": {
+      "use_nonblocking": "use non-blocking assignments in clocked blocks",
+      "use_blocking": "keep blocking assignments",
+      "add_lint_waiver": "add a lint waiver for the warning"
+    },
+    "unused_signal": {
+      "prefix_unused": "rename intentionally unused signals with an unused_ prefix",
+      "delete_signal": "delete the signal",
+      "ignore": "ignore the warning"
+    }
+  }
+}

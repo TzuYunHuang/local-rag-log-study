@@ -1,0 +1,19 @@
+===== verilator --lint-only -Wall =====
+%Warning-UNUSEDSIGNAL: kb_decoder.v:1:67: Signal is not used: 'dbg_in'
+                                        : ... note: In instance 'kb_decoder'
+    1 | module kb_decoder(input [1:0] sel, output reg [3:0] onehot, input dbg_in);
+      |                                                                   ^~~~~~
+                       ... For warning description see https://verilator.org/warn/UNUSEDSIGNAL?v=0.000
+                       ... Use "/* verilator lint_off UNUSEDSIGNAL */" and lint_on around source to disable this message.
+%Warning-CASEINCOMPLETE: kb_decoder.v:3:5: Case values incompletely covered (example pattern 0x3)
+    3 |     case (sel)
+      |     ^~~~
+                         ... For warning description see https://verilator.org/warn/CASEINCOMPLETE?v=0.000
+                         ... Use "/* verilator lint_off CASEINCOMPLETE */" and lint_on around source to disable this message.
+%Warning-LATCH: kb_decoder.v:2:3: Latch inferred for signal 'onehot' (not all control paths of combinational always assign a value)
+                                : ... Suggest use of always_latch for intentional latches
+    2 |   always @(*) begin
+      |   ^~~~~~
+                ... For warning description see https://verilator.org/warn/LATCH?v=0.000
+                ... Use "/* verilator lint_off LATCH */" and lint_on around source to disable this message.
+%Error: Exiting due to 3 warning(s)

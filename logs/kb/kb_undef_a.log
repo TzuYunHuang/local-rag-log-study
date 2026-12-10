@@ -1,0 +1,14 @@
+===== verilator --lint-only -Wall =====
+%Error-MODMISSING: kb_undef_a.v:2:3: Cannot find file containing module: 'vendor_buf'
+    2 |   vendor_buf u0 (.a(p), .y(r));
+      |   ^~~~~~~~~~
+                   ... For error description see https://verilator.org/warn/MODMISSING?v=0.000
+                   ... This may be because there's no search path specified with -I<dir>.
+                   ... Looked in:
+                        vendor_buf
+                        vendor_buf.v
+                        vendor_buf.sv
+                        obj_dir/vendor_buf
+                        obj_dir/vendor_buf.v
+                        obj_dir/vendor_buf.sv
+%Error: Exiting due to 1 error(s)

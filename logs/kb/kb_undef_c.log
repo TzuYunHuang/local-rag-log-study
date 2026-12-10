@@ -1,0 +1,14 @@
+===== verilator --lint-only -Wall =====
+%Error-MODMISSING: kb_undef_c.v:2:3: Cannot find file containing module: 'ram_macro'
+    2 |   ram_macro u_ram (.addr(ad), .dout(q));
+      |   ^~~~~~~~~
+                   ... For error description see https://verilator.org/warn/MODMISSING?v=0.000
+                   ... This may be because there's no search path specified with -I<dir>.
+                   ... Looked in:
+                        ram_macro
+                        ram_macro.v
+                        ram_macro.sv
+                        obj_dir/ram_macro
+                        obj_dir/ram_macro.v
+                        obj_dir/ram_macro.sv
+%Error: Exiting due to 1 error(s)

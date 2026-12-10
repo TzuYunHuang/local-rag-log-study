@@ -1,0 +1,16 @@
+===== verilator --lint-only -Wall =====
+%Warning-PINMISSING: top_core.v:5:10: Instance has missing pin: 'cin'
+    5 |   adder8 u_add (.a(x), .b(y), .s(z));
+      |          ^~~~~
+                     top_core.v:1:51: ... Location of port declaration
+    1 | module adder8(input [7:0] a, input [7:0] b, input cin, output [7:0] s);
+      |                                                   ^~~
+                     ... For warning description see https://verilator.org/warn/PINMISSING?v=0.000
+                     ... Use "/* verilator lint_off PINMISSING */" and lint_on around source to disable this message.
+%Warning-UNUSEDSIGNAL: top_core.v:4:53: Signal is not used: 'dbg_in'
+                                      : ... note: In instance 'top_core'
+    4 | module top_core(input [7:0] x, input [7:0] y, input dbg_in, output [7:0] z);
+      |                                                     ^~~~~~
+                       ... For warning description see https://verilator.org/warn/UNUSEDSIGNAL?v=0.000
+                       ... Use "/* verilator lint_off UNUSEDSIGNAL */" and lint_on around source to disable this message.
+%Error: Exiting due to 2 warning(s)

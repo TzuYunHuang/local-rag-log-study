@@ -1,0 +1,72 @@
+[
+  {
+    "id": "test_01",
+    "design": "alu_dec",
+    "log": "logs/test/test_01_alu_dec.log",
+    "root_cause": "latch_inferred",
+    "team_fix": "default_at_top"
+  },
+  {
+    "id": "test_02",
+    "design": "prio_mux",
+    "log": "logs/test/test_02_prio_mux.log",
+    "root_cause": "latch_inferred",
+    "team_fix": "default_at_top"
+  },
+  {
+    "id": "test_03",
+    "design": "dma_ctrl",
+    "log": "logs/test/test_03_dma_ctrl.log",
+    "root_cause": "undefined_module",
+    "team_fix": "add_file_to_filelist"
+  },
+  {
+    "id": "test_04",
+    "design": "pll_wrap",
+    "log": "logs/test/test_04_pll_wrap.log",
+    "root_cause": "undefined_module",
+    "team_fix": "add_file_to_filelist"
+  },
+  {
+    "id": "test_05",
+    "design": "acc_sum",
+    "log": "logs/test/test_05_acc_sum.log",
+    "root_cause": "width_mismatch",
+    "team_fix": "widen_destination"
+  },
+  {
+    "id": "test_06",
+    "design": "addr_gen",
+    "log": "logs/test/test_06_addr_gen.log",
+    "root_cause": "width_mismatch",
+    "team_fix": "widen_destination"
+  },
+  {
+    "id": "test_07",
+    "design": "top_core",
+    "log": "logs/test/test_07_top_core.log",
+    "root_cause": "port_mismatch",
+    "team_fix": "connect_all_ports_by_name"
+  },
+  {
+    "id": "test_08",
+    "design": "uart_wrap",
+    "log": "logs/test/test_08_uart_wrap.log",
+    "root_cause": "port_mismatch",
+    "team_fix": "connect_all_ports_by_name"
+  },
+  {
+    "id": "test_09",
+    "design": "handshake_fsm",
+    "log": "logs/test/test_09_handshake_fsm.log",
+    "root_cause": "comb_loop",
+    "team_fix": "break_with_register"
+  },
+  {
+    "id": "test_10",
+    "design": "clk_gate_ctl",
+    "log": "logs/test/test_10_clk_gate_ctl.log",
+    "root_cause": "comb_loop",
+    "team_fix": "break_with_register"
+  }
+]

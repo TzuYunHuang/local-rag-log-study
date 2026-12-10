@@ -1,0 +1,14 @@
+===== verilator --lint-only -Wall =====
+%Error-MODMISSING: pll_wrap.v:2:3: Cannot find file containing module: 'pll_core'
+    2 |   pll_core u_pll (.ref_clk(clk_in), .out_clk(clk_out));
+      |   ^~~~~~~~
+                   ... For error description see https://verilator.org/warn/MODMISSING?v=0.000
+                   ... This may be because there's no search path specified with -I<dir>.
+                   ... Looked in:
+                        pll_core
+                        pll_core.v
+                        pll_core.sv
+                        obj_dir/pll_core
+                        obj_dir/pll_core.v
+                        obj_dir/pll_core.sv
+%Error: Exiting due to 1 error(s)

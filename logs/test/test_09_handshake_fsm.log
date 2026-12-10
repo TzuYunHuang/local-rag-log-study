@@ -1,0 +1,18 @@
+===== verilator --lint-only -Wall =====
+%Warning-UNUSEDSIGNAL: handshake_fsm.v:1:51: Signal is not used: 'dbg_in'
+                                           : ... note: In instance 'handshake_fsm'
+    1 | module handshake_fsm(input req, input hold, input dbg_in, output ack);
+      |                                                   ^~~~~~
+                       ... For warning description see https://verilator.org/warn/UNUSEDSIGNAL?v=0.000
+                       ... Use "/* verilator lint_off UNUSEDSIGNAL */" and lint_on around source to disable this message.
+%Warning-UNOPTFLAT: handshake_fsm.v:2:8: Signal unoptimizable: Circular combinational logic: 'handshake_fsm.grant'
+    2 |   wire grant, busy;
+      |        ^~~~~
+                    ... For warning description see https://verilator.org/warn/UNOPTFLAT?v=0.000
+                    ... Use "/* verilator lint_off UNOPTFLAT */" and lint_on around source to disable this message.
+                    handshake_fsm.v:2:8:      Example path: handshake_fsm.grant
+                    handshake_fsm.v:4:16:      Example path: ASSIGNW
+                    handshake_fsm.v:2:15:      Example path: handshake_fsm.busy
+                    handshake_fsm.v:3:16:      Example path: ASSIGNW
+                    handshake_fsm.v:2:8:      Example path: handshake_fsm.grant
+%Error: Exiting due to 2 warning(s)

@@ -1,0 +1,14 @@
+===== verilator --lint-only -Wall =====
+%Warning-WIDTHTRUNC: acc_sum.v:2:19: Operator ASSIGN expects 4 bits on the Assign RHS, but Assign RHS's ADD generates 8 bits.
+                                   : ... note: In instance 'acc_sum'
+    2 |   always @(*) sum = a + b;
+      |                   ^
+                     ... For warning description see https://verilator.org/warn/WIDTHTRUNC?v=0.000
+                     ... Use "/* verilator lint_off WIDTHTRUNC */" and lint_on around source to disable this message.
+%Warning-UNUSEDSIGNAL: acc_sum.v:1:52: Signal is not used: 'dbg_in'
+                                     : ... note: In instance 'acc_sum'
+    1 | module acc_sum(input [7:0] a, input [7:0] b, input dbg_in, output reg [3:0] sum);
+      |                                                    ^~~~~~
+                       ... For warning description see https://verilator.org/warn/UNUSEDSIGNAL?v=0.000
+                       ... Use "/* verilator lint_off UNUSEDSIGNAL */" and lint_on around source to disable this message.
+%Error: Exiting due to 2 warning(s)

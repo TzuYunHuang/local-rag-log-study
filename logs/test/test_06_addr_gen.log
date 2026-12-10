@@ -1,0 +1,14 @@
+===== verilator --lint-only -Wall =====
+%Warning-WIDTHTRUNC: addr_gen.v:2:15: Operator ASSIGNW expects 10 bits on the Assign RHS, but Assign RHS's ADD generates 16 bits.
+                                    : ... note: In instance 'addr_gen'
+    2 |   assign addr = base + off;
+      |               ^
+                     ... For warning description see https://verilator.org/warn/WIDTHTRUNC?v=0.000
+                     ... Use "/* verilator lint_off WIDTHTRUNC */" and lint_on around source to disable this message.
+%Warning-UNUSEDSIGNAL: addr_gen.v:1:60: Signal is not used: 'dbg_in'
+                                      : ... note: In instance 'addr_gen'
+    1 | module addr_gen(input [15:0] base, input [15:0] off, input dbg_in, output [9:0] addr);
+      |                                                            ^~~~~~
+                       ... For warning description see https://verilator.org/warn/UNUSEDSIGNAL?v=0.000
+                       ... Use "/* verilator lint_off UNUSEDSIGNAL */" and lint_on around source to disable this message.
+%Error: Exiting due to 2 warning(s)

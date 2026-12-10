@@ -1,0 +1,19 @@
+===== verilator --lint-only -Wall =====
+%Warning-UNUSEDSIGNAL: alu_dec.v:1:53: Signal is not used: 'dbg_in'
+                                     : ... note: In instance 'alu_dec'
+    1 | module alu_dec(input [1:0] op, input [7:0] a, input dbg_in, output reg [7:0] y);
+      |                                                     ^~~~~~
+                       ... For warning description see https://verilator.org/warn/UNUSEDSIGNAL?v=0.000
+                       ... Use "/* verilator lint_off UNUSEDSIGNAL */" and lint_on around source to disable this message.
+%Warning-CASEINCOMPLETE: alu_dec.v:3:5: Case values incompletely covered (example pattern 0x3)
+    3 |     case (op)
+      |     ^~~~
+                         ... For warning description see https://verilator.org/warn/CASEINCOMPLETE?v=0.000
+                         ... Use "/* verilator lint_off CASEINCOMPLETE */" and lint_on around source to disable this message.
+%Warning-LATCH: alu_dec.v:2:3: Latch inferred for signal 'y' (not all control paths of combinational always assign a value)
+                             : ... Suggest use of always_latch for intentional latches
+    2 |   always @(*) begin
+      |   ^~~~~~
+                ... For warning description see https://verilator.org/warn/LATCH?v=0.000
+                ... Use "/* verilator lint_off LATCH */" and lint_on around source to disable this message.
+%Error: Exiting due to 3 warning(s)

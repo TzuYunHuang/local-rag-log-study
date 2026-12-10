@@ -1,0 +1,17 @@
+# Same environment as rag-quant (Python venv on macOS, Apple M2)
+numpy==2.4.6
+faiss-cpu==1.15.1
+torch==2.12.0
+transformers==5.9.0
+sentence-transformers==6.1.0
+huggingface_hub==1.33.0   # keep <2.0: sentence-transformers/transformers require it
+pytest==9.2.0
+
+# Demo HTTP API (scripts/api.py); httpx is needed by the API tests
+fastapi==0.162.5
+mcp>=1.2,<2   # MCP server (scripts/mcp_server.py); 2.x renamed FastMCP
+uvicorn==0.54.0
+httpx==0.28.1
+
+# Only needed for `make data` (already generated and committed):
+#   verilator  (brew install verilator)

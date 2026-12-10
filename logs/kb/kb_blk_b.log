@@ -1,0 +1,20 @@
+===== verilator --lint-only -Wall =====
+%Warning-BLKSEQ: kb_blk_b.v:3:33: Blocking assignment '=' in sequential logic process
+                                : ... note: In instance 'kb_blk_b'
+                                : ... Suggest using delayed assignment '<='
+    3 |   always @(posedge clk) begin t = a; y = t; end
+      |                                 ^
+                 ... For warning description see https://verilator.org/warn/BLKSEQ?v=0.000
+                 ... Use "/* verilator lint_off BLKSEQ */" and lint_on around source to disable this message.
+%Warning-BLKSEQ: kb_blk_b.v:3:40: Blocking assignment '=' in sequential logic process
+                                : ... note: In instance 'kb_blk_b'
+                                : ... Suggest using delayed assignment '<='
+    3 |   always @(posedge clk) begin t = a; y = t; end
+      |                                        ^
+%Warning-UNUSEDSIGNAL: kb_blk_b.v:1:57: Signal is not used: 'dbg_in'
+                                      : ... note: In instance 'kb_blk_b'
+    1 | module kb_blk_b(input clk, input a, output reg y, input dbg_in);
+      |                                                         ^~~~~~
+                       ... For warning description see https://verilator.org/warn/UNUSEDSIGNAL?v=0.000
+                       ... Use "/* verilator lint_off UNUSEDSIGNAL */" and lint_on around source to disable this message.
+%Error: Exiting due to 3 warning(s)

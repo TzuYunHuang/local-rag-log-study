@@ -1,0 +1,18 @@
+===== verilator --lint-only -Wall =====
+%Warning-WIDTHTRUNC: kb_thresh.v:2:15: Operator ASSIGNW expects 5 bits on the Assign RHS, but Assign RHS's VARREF 'level' generates 10 bits.
+                                     : ... note: In instance 'kb_thresh'
+    2 |   assign code = level;
+      |               ^
+                     ... For warning description see https://verilator.org/warn/WIDTHTRUNC?v=0.000
+                     ... Use "/* verilator lint_off WIDTHTRUNC */" and lint_on around source to disable this message.
+%Warning-UNUSEDSIGNAL: kb_thresh.v:1:30: Bits of signal are not used: 'level'[9:5]
+                                       : ... note: In instance 'kb_thresh'
+    1 | module kb_thresh(input [9:0] level, output [4:0] code, input dbg_in);
+      |                              ^~~~~
+                       ... For warning description see https://verilator.org/warn/UNUSEDSIGNAL?v=0.000
+                       ... Use "/* verilator lint_off UNUSEDSIGNAL */" and lint_on around source to disable this message.
+%Warning-UNUSEDSIGNAL: kb_thresh.v:1:62: Signal is not used: 'dbg_in'
+                                       : ... note: In instance 'kb_thresh'
+    1 | module kb_thresh(input [9:0] level, output [4:0] code, input dbg_in);
+      |                                                              ^~~~~~
+%Error: Exiting due to 3 warning(s)

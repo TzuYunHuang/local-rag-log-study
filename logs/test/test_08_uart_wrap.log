@@ -1,0 +1,16 @@
+===== verilator --lint-only -Wall =====
+%Warning-PINMISSING: uart_wrap.v:7:12: Instance has missing pin: 'en'
+    7 |   baud_gen u_baud (.clk(clk), .rst_n(rst_n), .tick(tick_o));
+      |            ^~~~~~
+                     uart_wrap.v:1:47: ... Location of port declaration
+    1 | module baud_gen(input clk, input rst_n, input en, output tick);
+      |                                               ^~
+                     ... For warning description see https://verilator.org/warn/PINMISSING?v=0.000
+                     ... Use "/* verilator lint_off PINMISSING */" and lint_on around source to disable this message.
+%Warning-UNUSEDSIGNAL: uart_wrap.v:6:48: Signal is not used: 'dbg_in'
+                                       : ... note: In instance 'uart_wrap'
+    6 | module uart_wrap(input clk, input rst_n, input dbg_in, output tick_o);
+      |                                                ^~~~~~
+                       ... For warning description see https://verilator.org/warn/UNUSEDSIGNAL?v=0.000
+                       ... Use "/* verilator lint_off UNUSEDSIGNAL */" and lint_on around source to disable this message.
+%Error: Exiting due to 2 warning(s)

@@ -1,0 +1,18 @@
+===== verilator --lint-only -Wall =====
+%Warning-UNUSEDSIGNAL: kb_wake.v:1:58: Signal is not used: 'dbg_in'
+                                     : ... note: In instance 'kb_wake'
+    1 | module kb_wake(input irq, input hold, output wake, input dbg_in);
+      |                                                          ^~~~~~
+                       ... For warning description see https://verilator.org/warn/UNUSEDSIGNAL?v=0.000
+                       ... Use "/* verilator lint_off UNUSEDSIGNAL */" and lint_on around source to disable this message.
+%Warning-UNOPTFLAT: kb_wake.v:2:8: Signal unoptimizable: Circular combinational logic: 'kb_wake.w1'
+    2 |   wire w1, w2;
+      |        ^~
+                    ... For warning description see https://verilator.org/warn/UNOPTFLAT?v=0.000
+                    ... Use "/* verilator lint_off UNOPTFLAT */" and lint_on around source to disable this message.
+                    kb_wake.v:2:8:      Example path: kb_wake.w1
+                    kb_wake.v:4:13:      Example path: ASSIGNW
+                    kb_wake.v:2:12:      Example path: kb_wake.w2
+                    kb_wake.v:3:13:      Example path: ASSIGNW
+                    kb_wake.v:2:8:      Example path: kb_wake.w1
+%Error: Exiting due to 2 warning(s)
