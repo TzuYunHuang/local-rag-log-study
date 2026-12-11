@@ -48,9 +48,7 @@ Logs and gold answers are already generated. `make data` regenerates them (needs
 A thin FastAPI layer (`scripts/api.py`) runs the same pipeline as a service. It reuses `parse_log.py`, `retrieve.py` and `rag.py`
 unchanged, so it uses the same retrieval, prompt and generation settings (temperature 0, seed 42) as the experiment.
 
-```
-client -> POST /diagnose -> parse() -> retrieve() top-k -> prompt -> llama-server -> JSON
-```
+![HTTP API request flow: client, POST /diagnose, parse, retrieve top-k, prompt, llama-server, JSON](docs/api_flow.svg)
 
 ```bash
 make serve TAG=f16 LLAMA_CPP_DIR=... MODEL_DIR=...   # terminal 1: the LLM
@@ -84,6 +82,8 @@ The same two functions (`scripts/tools.py`) sit behind two front ends:
 parse_log(log)          raw Verilator log -> events + a retrieval query (harmless noise dropped)
 search_cases(query, k)  top-k most similar past team cases (FAISS + bge-small), with scores
 ```
+
+![One tool set, two front ends: a web page calls the FastAPI agent and Claude Code calls the MCP server; both use tools.py, which searches the FAISS index](docs/tools_flow.svg)
 
 **Agent (`scripts/agent.py`)**: `POST /agent/diagnose` runs `parse_log` -> `search_cases` -> one LLM call and returns the answer together with a trace of every step (arguments, summary, milliseconds).
 `make api` also serves a small demo page at `http://127.0.0.1:8001/` that shows the trace for any pasted log or sample.
