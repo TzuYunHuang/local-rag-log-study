@@ -78,10 +78,7 @@ It runs on port 8001 so it does not collide with the rag-quant API on 8000. If `
 
 The same two functions (`scripts/tools.py`) sit behind two front ends:
 
-```
-parse_log(log)          raw Verilator log -> events + a retrieval query (harmless noise dropped)
-search_cases(query, k)  top-k most similar past team cases (FAISS + bge-small), with scores
-```
+![The two tools: parse_log turns a raw Verilator log into events and a query; search_cases returns the top-k similar past cases with scores](docs/tools_io.svg)
 
 ![One tool set, two front ends: a web page calls the FastAPI agent and Claude Code calls the MCP server; both use tools.py, which searches the FAISS index](docs/tools_flow.svg)
 
