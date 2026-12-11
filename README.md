@@ -8,12 +8,9 @@ frozen retrieval shared by all runs, rule-based scoring), different question.
 
 ## Pipeline
 
-```
-design (Verilog, one injected fault) ── Verilator lint ──> raw log
-raw log ── parse_log.py ──> JSON events
-   none      : events ─────────────────────────────────────────┐
-   retrieved : events + top-3 similar past cases (bge + FAISS) ┴──> Qwen2.5 (llama-server) ──> {"root_cause", "fix"} ──> score vs gold
-```
+![Pipeline: past cases are indexed once; each test log is parsed, optionally retrieves top-3 past cases, and goes through the same prompt and model](docs/pipeline.svg)
+
+Each test log comes from a small Verilog design with one injected fault, linted by Verilator.
 
 Only retrieval differs between the two modes. The model, prompt, sampling and the parsed events are identical.
 
